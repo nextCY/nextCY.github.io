@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NextChai | Engineering Notes on Local Browser Tools, WebAssembly &amp; MIT Packages</title>
-  <meta name="description" content="Architecture notes, measured byte benchmarks, and zero-dependency MIT npm packages for local browser PDF scrubbing, WebAssembly libjxl decoding, JSON Canvas 1.0 SVG rendering, and IRC carpentry layout math." />
-  <link rel="canonical" href="https://nextcy.github.io/nextchai.GitHub.io/" />
+  <title>Chai Next (@nextCY) | Browser WebAssembly, PDF Binary &amp; Carpentry Geometry Notes</title>
+  <meta name="description" content="Engineering notes, measured byte benchmarks, and zero-dependency MIT npm packages for local browser PDF scrubbing, WebAssembly libjxl decoding, JSON Canvas 1.0 SVG rendering, and zero-drift IRC carpentry layout math." />
+  <link rel="canonical" href="https://nextcy.github.io/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "url": "https://nextcy.github.io/nextchai.GitHub.io/",
-    "dateModified": "2026-12-23",
+    "url": "https://nextcy.github.io/",
+    "dateModified": "2027-01-01",
     "mainEntity": {
       "@type": "Person",
       "name": "Chai Next",
       "alternateName": "nextCY",
-      "url": "https://github.com/nextCY",
+      "url": "https://nextcy.github.io/",
       "sameAs": [
         "https://github.com/nextCY",
         "https://www.npmjs.com/package/jsoncanvas-to-svg",
         "https://www.npmjs.com/package/carpentry-layout",
         "https://www.npmjs.com/package/pdf-metadata-scrub",
         "https://dev.to/nextcy",
-        "https://moremoretools.hashnode.dev/",
-        "https://moremoretools.com/about/"
+        "https://moremoretools.hashnode.dev/"
       ],
       "knowsAbout": [
         "WebAssembly",
@@ -43,12 +42,12 @@
   <style>
     :root { --bg:#f7f5ef; --card:#ffffff; --ink:#1c1a17; --muted:#57534e; --line:#e5dfd3; --accent:#9a3412; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"PingFang SC","Microsoft YaHei",sans-serif; }
-    .wrap { max-width:880px; margin:0 auto; padding:2.8rem 1.25rem 4rem; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; }
+    .wrap { max-width:860px; margin:0 auto; padding:2.8rem 1.25rem 4rem; }
     header { border-bottom:1px solid var(--line); padding-bottom:1.5rem; margin-bottom:2rem; }
     .eyebrow { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); }
-    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,4vw,2.6rem); line-height:1.15; margin:.4rem 0 .7rem; }
-    h2 { font-family:Georgia,"Times New Roman",serif; font-size:1.36rem; margin:0 0 .55rem; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,4vw,2.55rem); line-height:1.15; margin:.4rem 0 .7rem; }
+    h2 { font-family:Georgia,"Times New Roman",serif; font-size:1.34rem; margin:0 0 .55rem; }
     p { margin:.55rem 0; color:var(--muted); }
     a { color:var(--accent); text-decoration:underline; text-underline-offset:.15em; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; margin-bottom:1.2rem; }
@@ -61,75 +60,41 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">Engineering Notes · Local-First Web Architecture &amp; MIT npm Packages</div>
-      <h1>Building Zero-Upload File &amp; Carpentry Layout Tools in the Browser</h1>
-      <p>Architecture notes, reproducible byte-count benchmarks, and zero-dependency MIT open-source npm packages behind <a href="https://moremoretools.com/">MoreMoreTools</a>: 15 browser-local document, diagram, and residential carpentry tool suites running in Web Workers, WebAssembly, and TypeScript.</p>
-      <p>Category workbenches: <a href="https://moremoretools.com/pdf-tools/">PDF &amp; Document Tools</a> · <a href="https://moremoretools.com/image-canvas-tools/">Image, SVG &amp; Canvas Tools</a> · <a href="https://moremoretools.com/carpentry-calculators/">Carpentry &amp; Framing Calculators</a> · <a href="https://moremoretools.com/blog/">Technical Guides</a></p>
+      <div class="eyebrow">Chai Next (@nextCY) · Local-First Browser Engineering &amp; MIT Libraries</div>
+      <h1>Zero-Upload Browser File Processing &amp; Carpentry Geometry Notes</h1>
+      <p>Architecture notes, reproducible byte-level test fixtures, and zero-dependency MIT npm packages powering three client-side tool workbenches running entirely in Web Workers, WebAssembly, and TypeScript:</p>
+      <p>Core workbenches: <a href="https://moremoretools.com/pdf-tools/">Client-Side PDF &amp; Document Tools</a> · <a href="https://moremoretools.com/image-canvas-tools/">JPEG XL, SVG &amp; JSON Canvas Tools</a> · <a href="https://moremoretools.com/carpentry-calculators/">Zero-Drift Carpentry &amp; IRC Framing Calculators</a></p>
     </header>
 
     <main>
       <article class="card">
-        <h2>1. Target-Size PDF Compression, Spread Splitting &amp; Margin Cropping</h2>
-        <p>Strict government and university portals often enforce binary kilobyte caps (<code>200 × 1024 = 204,800</code> bytes) rather than decimal round numbers. Replacing general-purpose PDF writers with a minimal PDF 1.4 cross-reference stream builder alongside <code>PDF.js</code> and an <code>OffscreenCanvas</code> binary search cut Worker bundle weight by 48% while returning already-fitting documents untouched. For scanned book spreads and wide margins, updating <code>/CropBox</code> coordinates splits 2-up scans or trims whitespace without re-encoding vector glyphs.</p>
-        <ul>
-          <li>Live tools: <a href="https://moremoretools.com/compress-pdf/">PDF Compressor</a> · <a href="https://moremoretools.com/compress-pdf-to-200kb/">Compress PDF to 200KB</a> · <a href="https://moremoretools.com/compress-scanned-pdf/">Scanned PDF Compressor</a> · <a href="https://moremoretools.com/split-pdf-pages-in-half/">Split PDF Pages in Half</a> · <a href="https://moremoretools.com/crop-pdf-margins/">Crop PDF Margins</a></li>
-          <li>Technical deep-dives: <a href="https://moremoretools.com/blog/how-to-compress-pdf-for-online-form/">Why Online Forms Reject Compressed PDFs</a> · <a href="https://moremoretools.com/blog/why-is-my-pdf-so-large/">Why Is My PDF So Large?</a> · <a href="https://moremoretools.com/blog/compress-pdf-on-iphone-android-mac-windows/">Compressing PDFs Across iPhone, Android, macOS &amp; Windows</a></li>
-          <li>Public benchmark fixtures: <a href="https://github.com/nextCY/moremoretools-test-samples">github.com/nextCY/moremoretools-test-samples</a></li>
-        </ul>
+        <h2>1. JSON Canvas 1.0 (<code>.canvas</code>) Rendering &amp; Open-Source SVG CLI</h2>
+        <p>Obsidian's open <a href="https://jsoncanvas.org/">JSON Canvas 1.0</a> specification represents infinite-canvas cards, groups, and directed edges as coordinate JSON. When wide boards exceed browser 2x raster pixel ceilings (&gt;16.7M pixels), our browser <a href="https://moremoretools.com/json-canvas-viewer/">JSON Canvas Viewer</a> steps down cleanly to 1x PNG while exporting resolution-independent vector diagrams via <a href="https://moremoretools.com/json-canvas-to-svg/">JSON Canvas to SVG</a>. The standalone renderer is published under MIT as <a href="https://github.com/nextCY/jsoncanvas-to-svg">github.com/nextCY/jsoncanvas-to-svg</a> (<code>npx jsoncanvas-to-svg</code>).</p>
       </article>
 
       <article class="card">
-        <h2>2. Lossless In-Place PDF Metadata Scrubbing vs. Page Flattening</h2>
-        <p>Clearing basic document properties leaves uncompressed XMP XML packets, trailer <code>/ID</code> fingerprints, AcroForm inputs, or hidden vector layers behind. Our open-source <code>pdf-metadata-scrub</code> engine overwrites <code>/Info</code> string dictionaries, uncompressed <code>&lt;?xpacket&gt;</code> blocks, and trailer <code>/ID</code> arrays in place with ASCII spaces (<code>0x20</code>), keeping exact <code>xref</code> byte offsets, selectable vector text, hyperlinks, and bookmarks intact. When true redaction safety requires destroying hidden vector objects, full page rasterization flattens each page at 150 to 300 DPI.</p>
-        <ul>
-          <li>Official MIT npm package &amp; GitHub source: <a href="https://www.npmjs.com/package/pdf-metadata-scrub">npmjs.com/package/pdf-metadata-scrub</a> · <a href="https://github.com/nextCY/pdf-metadata-scrub">github.com/nextCY/pdf-metadata-scrub</a> (<code>npx pdf-metadata-scrub</code>)</li>
-          <li>Live tools: <a href="https://moremoretools.com/remove-pdf-metadata/">Lossless PDF Metadata &amp; XMP Remover</a> · <a href="https://moremoretools.com/flatten-pdf/">Flatten PDF (150 to 300 DPI Rasterizer)</a></li>
-          <li>Architectural guide: <a href="https://moremoretools.com/blog/flatten-pdf-vs-remove-metadata-hidden-layers/">Flatten PDF vs. Remove Metadata: Hidden Layers, XMP &amp; Redaction Traps</a></li>
-        </ul>
+        <h2>2. Lossless 2-Up PDF Splitting, Stacked Margin Cropping &amp; Target-Size Compression</h2>
+        <p>Splitting double-page book scans without rasterizing selectable text requires cloning shared <code>PDFRef</code> page nodes, remapping bookmark <code>/Dest</code> targets, and transforming <code>/CropBox</code> coordinates across <code>/Rotate</code> states in <a href="https://moremoretools.com/split-pdf-pages-in-half/">Split PDF Pages in Half</a>. For asymmetrical e-reader margins, darkening a stacked overlay across all odd and even pages prevents clipping wide tables in <a href="https://moremoretools.com/crop-pdf-margins/">Crop PDF Margins</a>. When portals enforce strict binary upload caps (<code>200 × 1024 = 204,800</code> bytes), <a href="https://moremoretools.com/compress-pdf-to-200kb/">Compress PDF to 200KB</a> binary-searches per-page visual complexity budgets inside an <code>OffscreenCanvas</code> Worker.</p>
       </article>
 
       <article class="card">
-        <h2>3. Decoding JPEG XL (<code>.jxl</code>) Locally via WebAssembly <code>libjxl</code></h2>
-        <p>Because native desktop and browser support for ISO/IEC 18181 JPEG XL remains uneven across Windows, Linux, and older mobile browsers, decoding <code>.jxl</code> inside a dedicated Web Worker lets users inspect photos and batch-export lossless PNG, JPG, or WebP archives locally. Across our reference photo suite, lossless PNG exports measure 8.9x to 10.4x larger than source <code>.jxl</code> files, whereas JPG at quality 85 stays within 1.8x to 1.9x.</p>
-        <ul>
-          <li>Live tools: <a href="https://moremoretools.com/jxl-viewer/">JXL Viewer</a> · <a href="https://moremoretools.com/jxl-to-png/">JXL to PNG Converter</a> · <a href="https://moremoretools.com/jxl-to-jpg/">JXL to JPG Converter</a></li>
-          <li>Format benchmarks &amp; OS guides: <a href="https://moremoretools.com/blog/what-is-a-jxl-file/">What Is a JXL File? Measured Conversion Ratios</a> · <a href="https://moremoretools.com/blog/how-to-open-jxl-files/">How to Open JXL Files on Windows, macOS, iPhone &amp; CLI</a></li>
-        </ul>
+        <h2>3. In-Place PDF Metadata Scrubbing (<code>0x20</code> Padding) vs. Raster Flattening</h2>
+        <p>Clearing standard viewer properties leaves uncompressed XMP XML streams, historical incremental revisions, and trailer <code>/ID</code> fingerprints recoverable in raw bytes. Our MIT package <a href="https://github.com/nextCY/pdf-metadata-scrub">github.com/nextCY/pdf-metadata-scrub</a> and browser <a href="https://moremoretools.com/remove-pdf-metadata/">Remove PDF Metadata</a> inspector overwrite <code>/Info</code> strings, uncompressed <code>&lt;?xpacket&gt;</code> blocks, and trailer <code>/ID</code> arrays in place with ASCII spaces so exact <code>xref</code> byte offsets stay valid. When annotations, signatures, or drawn boxes must be baked into a single static image layer, <a href="https://moremoretools.com/flatten-pdf/">Flatten PDF</a> rebuilds a fresh single-layer PDF 1.4 at 150 to 300 DPI.</p>
       </article>
 
       <article class="card">
-        <h2>4. JSON Canvas 1.0 (<code>.canvas</code>) Rendering &amp; Open-Source SVG CLI</h2>
-        <p>Obsidian's open <a href="https://jsoncanvas.org/">JSON Canvas 1.0</a> format stores infinite-canvas cards, groups, and edges as coordinate JSON. For wide boards whose 2x raster dimensions exceed browser canvas pixel caps (&gt;16.7M pixels), our viewer falls back cleanly to 1x PNG while keeping vector SVG resolution-independent. The standalone renderer is published on npm as a zero-dependency MIT library and CLI.</p>
-        <ul>
-          <li>Official MIT npm package &amp; GitHub source: <a href="https://www.npmjs.com/package/jsoncanvas-to-svg">npmjs.com/package/jsoncanvas-to-svg</a> · <a href="https://github.com/nextCY/jsoncanvas-to-svg">github.com/nextCY/jsoncanvas-to-svg</a> (<code>npx jsoncanvas-to-svg</code>)</li>
-          <li>Live tools: <a href="https://moremoretools.com/json-canvas-viewer/">JSON Canvas Viewer</a> · <a href="https://moremoretools.com/json-canvas-to-svg/">JSON Canvas to SVG</a> · <a href="https://moremoretools.com/json-canvas-to-png/">JSON Canvas to PNG</a></li>
-          <li>Schema &amp; sharing notes: <a href="https://moremoretools.com/blog/what-is-a-json-canvas-file/">JSON Canvas 1.0 Schema &amp; Repair Guide</a> · <a href="https://moremoretools.com/blog/open-obsidian-canvas-without-obsidian/">Opening an Obsidian Canvas Without Obsidian</a></li>
-        </ul>
+        <h2>4. High-DPI SVG Rasterization, Native MathML Markdown-to-PDF &amp; WebAssembly <code>libjxl</code></h2>
+        <p>Synthesizing a missing <code>viewBox="0 0 W H"</code> attribute before pre-scaling vector geometry prevents clipped corners at 2x to 8x export scales in <a href="https://moremoretools.com/svg-to-png/">SVG to PNG Converter</a>. For technical documents, compiling LaTeX equations into native W3C MathML with lossless <code>/DeviceGray</code> <code>FlateDecode</code> streams powers <a href="https://moremoretools.com/markdown-to-pdf/">Markdown to PDF</a> without headless Chrome servers. For ISO/IEC 18181 photography workflows, WebAssembly <code>libjxl</code> decodes photos locally inside <a href="https://moremoretools.com/jxl-viewer/">JXL Viewer</a> and batch-converts via <a href="https://moremoretools.com/jxl-to-png/">JXL to PNG</a>.</p>
       </article>
 
       <article class="card">
-        <h2>5. Crisp SVG-to-PNG DPI Scaling &amp; Vector MathML Markdown-to-PDF</h2>
-        <p>Exporting an SVG that sets <code>width</code> and <code>height</code> without a <code>viewBox</code> causes naive browser <code>&lt;canvas&gt;</code> scalers to clip the vector artwork to the top-left corner at 2x to 8x scale. Synthesizing a normalized <code>viewBox="0 0 W H"</code> before rasterizing guarantees crisp high-DPI output. On the document side, compiling LaTeX <code>$...$</code> and <code>$$...$$</code> equations into native browser MathML produces selectable vector formulas inside A4/Letter Markdown PDFs with zero third-party font CDN requests.</p>
-        <ul>
-          <li>Live tools: <a href="https://moremoretools.com/svg-viewer/">SVG Viewer &amp; Code Inspector</a> · <a href="https://moremoretools.com/svg-to-png/">SVG to PNG Converter (1x to 8x &amp; Custom DPI)</a> · <a href="https://moremoretools.com/markdown-to-pdf/">Markdown to PDF (GFM + Vector LaTeX MathML)</a></li>
-          <li>Engineering guide: <a href="https://moremoretools.com/blog/svg-to-png-dpi-scaling-viewbox-fix-guide/">SVG to PNG Without Blurry Edges or Cropped Corners: viewBox &amp; DPI Math</a></li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>6. Zero-Drift <code>0"</code> Carpentry &amp; IRC Framing Layout Engine (<code>carpentry-layout</code>)</h2>
-        <p>Stepping off a rounded spacer block across ten wall panels, deck balusters, or stair notches compounds even a 1/16" rounding error into noticeable drift at the far corner. Computing every cumulative tape mark in full floating-point precision from a single <code>0"</code> (<code>0 mm</code>) reference hook and rounding each mark independently eliminates layout creep while enforcing bottom-riser finished tread deduction, IRC R311.7.5 stair checks, IRC R507 deck framing, and IRC R802.7.1 rafter birdsmouth 1/3 depth limits.</p>
-        <ul>
-          <li>Official MIT npm package &amp; GitHub source: <a href="https://www.npmjs.com/package/carpentry-layout">npmjs.com/package/carpentry-layout</a> · <a href="https://github.com/nextCY/carpentry-layout">github.com/nextCY/carpentry-layout</a> (<code>npx carpentry-layout</code>)</li>
-          <li>Framing, deck &amp; finish calculators (<a href="https://moremoretools.com/carpentry-calculators/">All Carpentry Calculators</a>): <a href="https://moremoretools.com/stair-stringer-calculator/">Stair Stringer</a> · <a href="https://moremoretools.com/rafter-length-calculator/">Rafter &amp; Birdsmouth</a> · <a href="https://moremoretools.com/deck-board-calculator/">Deck Board Spacing</a> · <a href="https://moremoretools.com/deck-framing-calculator/">Deck Framing &amp; Footings</a> · <a href="https://moremoretools.com/baluster-spacing-calculator/">Baluster &amp; Spindle Spacing</a> · <a href="https://moremoretools.com/drywall-calculator/">Drywall Sheet, Tape &amp; Mud</a> · <a href="https://moremoretools.com/wall-stud-calculator/">16" / 24" OC Wall Studs</a> · <a href="https://moremoretools.com/board-foot-calculator/">Board Foot &amp; Lumber Cost</a> · <a href="https://moremoretools.com/wainscoting-calculator/">Wainscoting &amp; Picture Frame Molding</a> · <a href="https://moremoretools.com/board-and-batten-calculator/">Board &amp; Batten</a></li>
-          <li>SVG-illustrated framing guides: <a href="https://moremoretools.com/blog/stair-stringer-tread-deduction-irc-rise-run/">Stair Stringer Bottom-Riser Tread Deduction &amp; IRC R311.7.5 Math</a> · <a href="https://moremoretools.com/blog/how-to-cut-rafter-birdsmouth-irc-rule/">How to Cut a Rafter Birdsmouth Under IRC 1/3 Notch Rules</a> · <a href="https://moremoretools.com/blog/how-to-lay-out-16-oc-wall-studs-from-zero/">Laying Out 16" OC Wall Studs From Zero</a> · <a href="https://moremoretools.com/blog/board-foot-formula-rough-vs-dimensional-lumber/">Board Foot Formula: Rough vs. Dimensional Lumber</a> · <a href="https://moremoretools.com/blog/wainscoting-board-and-batten-spacing-from-zero/">Zero-Origin Wainscoting &amp; Board-and-Batten Spacing</a></li>
-          <li>Localized digital file tool hubs (10 languages): <a href="https://moremoretools.com/">English</a> · <a href="https://moremoretools.com/zh/">简体中文</a> · <a href="https://moremoretools.com/zh-tw/">繁體中文</a> · <a href="https://moremoretools.com/ja/">日本語</a> · <a href="https://moremoretools.com/ko/">한국어</a> · <a href="https://moremoretools.com/de/">Deutsch</a> · <a href="https://moremoretools.com/fr/">Français</a> · <a href="https://moremoretools.com/es/">Español</a> · <a href="https://moremoretools.com/pt/">Português (BR)</a> · <a href="https://moremoretools.com/ru/">Русский</a></li>
-        </ul>
+        <h2>5. Zero-Drift <code>0"</code> Carpentry &amp; IRC Framing Geometry (<code>carpentry-layout</code>)</h2>
+        <p>Stepping a rounded spacer block down a wall or stair rail compounds a 1/16" rounding residual into visible corner drift. Computing every cumulative tape mark in full floating-point precision from a single <code>0"</code> reference hook in our MIT library <a href="https://github.com/nextCY/carpentry-layout">github.com/nextCY/carpentry-layout</a> powers <a href="https://moremoretools.com/stair-stringer-calculator/">Stair Stringer Calculator</a> (with bottom-riser finished tread deduction and 5" throat check), <a href="https://moremoretools.com/rafter-length-calculator/">Rafter &amp; Birdsmouth Calculator</a> (IRC 1/3 depth check), <a href="https://moremoretools.com/wainscoting-calculator/">Wainscoting &amp; Picture-Frame Molding Calculator</a>, and <a href="https://moremoretools.com/board-foot-calculator/">Rough Lumber Board Foot Calculator</a>.</p>
       </article>
     </main>
 
     <footer>
-      Maintained by <a href="https://github.com/nextCY">Chai Next (@nextCY)</a> · Articles on <a href="https://dev.to/nextcy">DEV Community</a> &amp; <a href="https://moremoretools.hashnode.dev/">Hashnode</a> · Open-source npm packages &amp; reproducible fixtures under the MIT License.
+      Maintained by <a href="https://github.com/nextCY">Chai Next (@nextCY)</a> · Engineering articles on <a href="https://dev.to/nextcy">DEV Community</a> · Reproducible test fixtures at <a href="https://github.com/nextCY/moremoretools-test-samples">moremoretools-test-samples</a>.
     </footer>
   </div>
 </body>

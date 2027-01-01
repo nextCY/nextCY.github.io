@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://nextcy.github.io/nextchai.GitHub.io/sitemap.xml
+
+Sitemap: https://nextcy.github.io/sitemap.xml
